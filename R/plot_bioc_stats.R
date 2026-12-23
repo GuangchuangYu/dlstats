@@ -30,7 +30,7 @@ YGC_bioc_pkg <- c("ChIPseeker", "clusterProfiler", "DOSE",
 ##' @author guangchuang yu
 plot_bioc_stats <- function(pkg=YGC_bioc_pkg) {
     nb <- bioc_stats(pkg)
-    if (is.null(nb)) {
+    if (is.null(nb) || nrow(nb) == 0) {
         warning(paste("--> OMITTED:", pkg, "download stats not found or currently not available..."))
         return(NULL)
     }
@@ -81,7 +81,7 @@ plot_dlstats_internal <- function(nb, y) {
 ##' @author guangchuang yu
 plot_cran_stats <- function(pkg=YGC_cran_pkg) {
     nb <- cran_stats(pkg)
-    if (is.null(nb)) {
+    if (is.null(nb) || nrow(nb) == 0) {
         warning(paste("--> OMITTED:", pkg, "download stats not found or currently not available..."))
         return(NULL)
     }

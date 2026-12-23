@@ -18,6 +18,10 @@
 ##' }
 ##' @author Guangchuang Yu
 bioc_stats <- function(packages, use_cache=TRUE, type = "Software", progress=TRUE) {
+    if (length(packages) == 0) {
+        return(empty_stats_df(c("Nb_of_distinct_IPs", "Nb_of_downloads")))
+    }
+
     stats_cache <- get_from_cache(packages)
     if (use_cache) {
         packages <- packages[!packages %in% stats_cache$package]

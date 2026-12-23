@@ -15,3 +15,17 @@ dlstats_cache <- function(stats) {
         assign(names(new_query)[i], new_query[[i]], envir=.dlstats)
     }
 }
+
+
+empty_stats_df <- function(count_cols) {
+    df <- data.frame(
+        start = as.Date(character()),
+        end = as.Date(character()),
+        stringsAsFactors = FALSE
+    )
+    for (col in count_cols) {
+        df[[col]] <- integer()
+    }
+    df$package <- factor()
+    return(df)
+}
