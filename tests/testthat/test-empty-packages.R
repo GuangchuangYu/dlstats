@@ -1,7 +1,7 @@
 test_that("bioc_stats returns a 0-row data.frame with expected columns for empty input", {
     expected_cols <- c("start", "end", "Nb_of_distinct_IPs", "Nb_of_downloads", "package")
 
-    for (empty_input in list(character(), NULL)) {
+    for (empty_input in list(character(), NULL, list())) {
         for (use_cache in c(TRUE, FALSE)) {
             res <- bioc_stats(empty_input, use_cache = use_cache, progress = FALSE)
             expect_s3_class(res, "data.frame")
@@ -19,7 +19,7 @@ test_that("bioc_stats returns a 0-row data.frame with expected columns for empty
 test_that("cran_stats returns a 0-row data.frame with expected columns for empty input", {
     expected_cols <- c("start", "end", "downloads", "package")
 
-    for (empty_input in list(character(), NULL)) {
+    for (empty_input in list(character(), NULL, list())) {
         for (use_cache in c(TRUE, FALSE)) {
             res <- cran_stats(empty_input, use_cache = use_cache, progress = FALSE)
             expect_s3_class(res, "data.frame")
@@ -64,4 +64,8 @@ test_that("plot helpers handle empty package lists with warning and NULL", {
 
     expect_warning(res_cran <- plot_cran_stats(character()), "OMITTED")
     expect_null(res_cran)
+})
+
+test_that("bioc_stats validates type even for empty package lists", {
+    expect_error(bioc_stats(character(), type = "BOGUS", progress = FALSE))
 })

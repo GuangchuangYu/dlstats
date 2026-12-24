@@ -85,15 +85,9 @@ plot_cran_stats <- function(pkg=YGC_cran_pkg) {
         warning(paste("--> OMITTED:", pkg, "download stats not found or currently not available..."))
         return(NULL)
     }
-
-    if (is.null(nb)) {
-        warning(paste("--> OMITTED:", pkg, "download stats not found or currently not available..."))
-        return(NULL)
-    }
     p <- plot_dlstats_internal(nb, "downloads")
     p + labs(caption=paste0("access date: ", format(Sys.time(), "%b %Y")),
              title="Monthly download stats") +
         scale_color_manual(values=colorRampPalette(brewer.pal(8, 'Dark2'))(length(pkg)), name="") +
         theme(legend.position=c(.1, .7))
 }
-
