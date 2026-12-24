@@ -4,6 +4,8 @@ shinyUI(fluidPage(
     sidebarLayout(
         sidebarPanel(
             textInput("bioc_pkg_input", label = h3("BioC packages"), value = "ChIPseeker, clusterProfiler, DOSE, ggtree, GOSemSim, ReactomePA"),
+            selectInput("bioc_type", label = h3("BioC repository"),
+                        choices = c("Software", "AnnotationData", "ExperimentData", "Workflow")),
             actionButton("bioc_go", "Go!")
         ),
 

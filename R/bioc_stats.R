@@ -88,7 +88,7 @@ bioc_stats2 <- function(pkg, type = "Software") {
                   Software = "https://bioconductor.org/packages/stats/bioc/",
                   AnnotationData = "https://bioconductor.org/packages/stats/data-annotation/",
                   ExperimentData = "https://bioconductor.org/packages/stats/data-experiment/",
-                  Workflow = "http://bioconductor.org/packages/stats/workflows/"
+                   Workflow = "https://bioconductor.org/packages/stats/workflows/"
     )
     url <- paste0(url, pkg, "/", pkg, "_stats.tab", collapse='')
     x <- tryCatch(read.table(url, header=TRUE, stringsAsFactors = FALSE), error=function(e) NULL)
