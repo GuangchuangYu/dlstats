@@ -43,8 +43,7 @@ plot_bioc_stats <- function(pkg=YGC_bioc_pkg) {
 
     rank = rep(NA, length(pkg))
     for (i in seq_along(pkg)) {
-        j <- which(x[,1] == pkg[i])
-        rank[i] = j # paste0("rank: ", j, '/', n)
+        rank[i] = match(pkg[i], x[,1]) # NA if the package has no score
     }
 
     cols <- colorRampPalette(brewer.pal(9, 'Set1'))(length(pkg))
