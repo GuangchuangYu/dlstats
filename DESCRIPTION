@@ -23,7 +23,8 @@ Suggests:
     tidyr,
     DT,
     rmarkdown,
-    prettydoc
+    prettydoc,
+    testthat
 License: Artistic-2.0
 VignetteBuilder: knitr
 ByteCompile: true

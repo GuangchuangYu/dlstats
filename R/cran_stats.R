@@ -12,6 +12,9 @@
 #' @importFrom utils setTxtProgressBar txtProgressBar
 #' @export
 cran_stats <- function(packages, use_cache=TRUE, progress=TRUE) {
+    if (length(packages) == 0) {
+        return(empty_stats_df("downloads"))
+    }
     if (length(packages) > 500) {
         stop(paste0("You have requested ", length(packages), " packages. You can only get up to 500 packages at a time."))
     }
