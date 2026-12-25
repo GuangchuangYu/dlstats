@@ -102,7 +102,9 @@ bioc_stats2 <- function(pkg, type = "Software") {
     x$start <- start
     x <- x[order(x$start),]
     x <- x[x$Nb_of_downloads > 0,]
-    x$end <- c(x$start[-1] - 1 , as.Date(format(Sys.time(), "%Y-%m-%d")))
+    ## last day of each month, or today for the current month
+    next_month <- as.Date(format(x$start + 31, "%Y-%m-01"))
+    x$end <- pmin(next_month - 1, as.Date(format(Sys.time(), "%Y-%m-%d")))
     x$package <- pkg
     x <- x[, c("start", "end", "Nb_of_distinct_IPs", "Nb_of_downloads", "package")]
     return(x)
