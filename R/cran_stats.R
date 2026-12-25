@@ -136,7 +136,7 @@ setup_stats <- function(stats, packages) {
 set_cran_start_year <- function(year) {
     ## cached CRAN stats were queried with the previous start year
     keys <- names(yulab.utils::get_cache_item("dlstats"))
-    cran <- keys[startsWith(keys, "cran:")]
+    cran <- grep("^cran:", keys, value = TRUE)
     if (length(cran) > 0) {
         yulab.utils::update_cache_item("dlstats",
             stats::setNames(vector("list", length(cran)), cran))
