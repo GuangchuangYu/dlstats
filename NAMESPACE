@@ -8,24 +8,29 @@ export(plot_bioc_stats)
 export(plot_cran_stats)
 export(set_cran_start_year)
 importFrom(RColorBrewer,brewer.pal)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,scale_color_manual)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_minimal)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
+importFrom(ggplot2,
+  aes,
+  geom_line,
+  geom_point,
+  ggplot,
+  labs,
+  scale_color_manual,
+  theme,
+  theme_minimal,
+  xlab,
+  ylab
+)
 importFrom(grDevices,colorRampPalette)
 importFrom(jsonlite,fromJSON)
-importFrom(magrittr,"%<>%")
-importFrom(magrittr,"%>%")
+importFrom(magrittr,
+  "%<>%",
+  "%>%"
+)
 importFrom(scales,comma)
-importFrom(utils,available.packages)
-importFrom(utils,flush.console)
-importFrom(utils,read.delim)
-importFrom(utils,read.table)
-importFrom(utils,setTxtProgressBar)
-importFrom(utils,txtProgressBar)
+importFrom(utils,
+  flush.console,
+  read.delim,
+  read.table,
+  setTxtProgressBar,
+  txtProgressBar
+)

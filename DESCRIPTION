@@ -1,6 +1,6 @@
 Package: dlstats
 Title: Download Stats of R Packages
-Version: 0.1.8.002
+Version: 0.1.8.005
 Authors@R: c(person(given = "Guangchuang", family = "Yu",
 	   	     email = "guangchuangyu@gmail.com",
 		    role  = c("aut", "cre"))
@@ -10,18 +10,20 @@ Description: Monthly download stats of 'CRAN' and 'Bioconductor' packages.
 	     Download stats of 'CRAN' packages is from the 'RStudio' 'CRAN mirror', see <https://cranlogs.r-pkg.org:443>.
 	     'Bioconductor' package download stats is at <https://bioconductor.org/packages/stats/>.
 Depends:
-    R (>= 3.3.0)
+    R (>= 4.2.0)
 Imports:
     ggplot2,
     jsonlite,
     magrittr,
     RColorBrewer,
     scales,
-    utils
+    utils,
+    yulab.utils (>= 0.2.3)
 Suggests:
     knitr,
     tidyr,
     DT,
+    shiny,
     rmarkdown,
     prettydoc,
     testthat
@@ -31,4 +33,4 @@ ByteCompile: true
 Encoding: UTF-8
 URL: https://github.com/GuangchuangYu/dlstats
 BugReports: https://github.com/GuangchuangYu/dlstats/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

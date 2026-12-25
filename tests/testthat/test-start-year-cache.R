@@ -3,7 +3,7 @@ test_that("cran_stats() uses a start year that is set after the first query", {
     on.exit(options(old))
     # one row per queried month
     local_mocked_bindings(
-        get_start_year = function(pkg) getOption("dlstats_cran_start_year", 2024),
+        get_start_year = function(pkg, ...) getOption("dlstats_cran_start_year", 2024),
         fromJSON = function(...) data.frame(start = "2020-01-01", end = "2020-01-31",
                                             downloads = 1L, package = "startYearPkg"))
     before <- cran_stats("startYearPkg", progress = FALSE)
@@ -16,7 +16,8 @@ test_that("set_cran_start_year() keeps cached Bioconductor stats", {
     old <- options(dlstats_cran_start_year = NULL)
     on.exit(options(old))
     dlstats_cache(data.frame(start = as.Date("2020-01-01"), end = as.Date("2020-01-31"),
-                             Nb_of_downloads = 2L, package = factor("startYearBioc")))
+                             Nb_of_downloads = 2L, package = factor("startYearBioc")),
+                  "bioc:Software")
     set_cran_start_year(2022)
-    expect_equal(nrow(get_from_cache("startYearBioc")), 1L)
+    expect_equal(nrow(get_from_cache("startYearBioc", "bioc:Software")), 1L)
 })

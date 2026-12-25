@@ -10,7 +10,7 @@ plot_cran_stats(pkg = YGC_cran_pkg)
 \item{pkg}{packages}
 }
 \value{
-ggplot object
+ggplot object, or NULL if no stats are available
 }
 \description{
 plot cran download stats

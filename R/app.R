@@ -24,8 +24,6 @@ biocApp <- function() {
 dlstats_runApp <- function(app) {
     dir <- system.file(app, package="dlstats")
     options(shiny.launch.browser = TRUE)
-    runApp <- eval(parse(text="shiny::runApp"))
-    runApp(dir)
+    shiny::runApp(dir)
 }
-
 

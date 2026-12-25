@@ -11,7 +11,7 @@ YGC_bioc_pkg <- c("ChIPseeker", "clusterProfiler", "DOSE",
 ##'
 ##' @title plot_bioc_stats
 ##' @param pkg packages
-##' @return ggplot object
+##' @return ggplot object, or NULL if no stats are available
 ##' @importFrom grDevices colorRampPalette
 ##' @importFrom RColorBrewer brewer.pal
 ##' @importFrom ggplot2 ggplot
@@ -43,7 +43,7 @@ plot_bioc_stats <- function(pkg=YGC_bioc_pkg) {
 
     rank = rep(NA, length(pkg))
     for (i in seq_along(pkg)) {
-        rank[i] = match(pkg[i], x[,1]) # NA if the package has no score
+        rank[i] <- bioc_rank(pkg[i], x)
     }
 
     cols <- colorRampPalette(brewer.pal(9, 'Set1'))(length(pkg))
@@ -63,6 +63,11 @@ plot_bioc_stats <- function(pkg=YGC_bioc_pkg) {
     return(p)
 }
 
+bioc_rank <- function(pkg, x) {
+    j <- which(x[, 1] == pkg)
+    if (length(j) > 0) j[1] else NA_integer_
+}
+
 plot_dlstats_internal <- function(nb, y) {
     ggplot(nb, aes(x=.data[["end"]], y=.data[[y]],
                           group=.data[["package"]], color=.data[["package"]])) +
@@ -75,7 +80,7 @@ plot_dlstats_internal <- function(nb, y) {
 ##'
 ##' @title plot_cran_stats
 ##' @param pkg packages
-##' @return ggplot object
+##' @return ggplot object, or NULL if no stats are available
 ##' @export
 ##' @author guangchuang yu
 plot_cran_stats <- function(pkg=YGC_cran_pkg) {

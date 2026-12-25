@@ -23,7 +23,8 @@ bioc_stats <- function(packages, use_cache=TRUE, type = "Software", progress=TRU
         return(empty_stats_df(c("Nb_of_distinct_IPs", "Nb_of_downloads")))
     }
 
-    stats_cache <- get_from_cache(packages)
+    source <- paste("bioc", type, sep = ":")
+    stats_cache <- get_from_cache(packages, source)
     if (use_cache) {
         packages <- packages[!packages %in% stats_cache$package]
     }
@@ -71,7 +72,7 @@ bioc_stats <- function(packages, use_cache=TRUE, type = "Software", progress=TRU
         return(if (use_cache) stats_cache)
 
     res <- setup_stats(stats, packages)
-    dlstats_cache(res)
+    dlstats_cache(res, source)
 
     if (use_cache) return(rbind(res, stats_cache))
     return(res)
@@ -90,7 +91,8 @@ bioc_stats2 <- function(pkg, type = "Software") {
                   ExperimentData = "https://bioconductor.org/packages/stats/data-experiment/",
                    Workflow = "https://bioconductor.org/packages/stats/workflows/"
     )
-    url <- paste0(url, pkg, "/", pkg, "_stats.tab", collapse='')
+    pkg <- utils::URLencode(pkg, reserved = TRUE)
+    url <- paste0(url, pkg, "/", pkg, "_stats.tab")
     x <- tryCatch(read.table(url, header=TRUE, stringsAsFactors = FALSE), error=function(e) NULL)
     if (is.null(x)) {
         warning(paste("--> OMITTED:", pkg, "download stats not found or currently not available..."))

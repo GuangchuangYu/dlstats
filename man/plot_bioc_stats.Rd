@@ -10,7 +10,7 @@ plot_bioc_stats(pkg = YGC_bioc_pkg)
 \item{pkg}{packages}
 }
 \value{
-ggplot object
+ggplot object, or NULL if no stats are available
 }
 \description{
 plot bioconductor download stats

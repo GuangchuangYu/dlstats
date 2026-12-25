@@ -19,3 +19,7 @@ data.frame
 \description{
 Get monthly download stats of CRAN package(s), up to 500 packages at a time.
 }
+\details{
+By default only the last six years are queried. Call set_cran_start_year()
+to query further back (at the cost of more HTTP requests).
+}

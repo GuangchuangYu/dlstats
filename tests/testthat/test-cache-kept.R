@@ -1,15 +1,15 @@
 test_that("cran_stats() returns cached packages when the others have no data", {
     cached <- data.frame(start = as.Date("2020-01-01"), end = as.Date("2020-01-31"),
                          downloads = 20L, package = factor("cachedCran"))
-    dlstats_cache(cached)
+    dlstats_cache(cached, "cran")
 
     # no year with downloads
-    local_mocked_bindings(get_start_year = function(pkg) NULL)
+    local_mocked_bindings(get_start_year = function(pkg, ...) NULL)
     expect_warning(res <- cran_stats(c("cachedCran", "noStats"), progress = FALSE), "OMITTED")
     expect_equal(res, cached)
 
     # every monthly query fails
-    local_mocked_bindings(get_start_year = function(pkg) 2026,
+    local_mocked_bindings(get_start_year = function(pkg, ...) 2026,
                           fromJSON = function(...) stop("offline"))
     expect_warning(res <- cran_stats(c("cachedCran", "noStats"), progress = FALSE), "OMITTED")
     expect_equal(res, cached)

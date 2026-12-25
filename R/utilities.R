@@ -1,19 +1,17 @@
-get_from_cache <- function(packages) {
-    .dlstats <- get(".dlstats", envir=.GlobalEnv)
-    stats <- lapply(packages, function(pkg) tryCatch(get(pkg, envir=.dlstats, inherits=FALSE), error=function(e) NULL))
-    names(stats) <- packages
-    res <- do.call('rbind', stats[!sapply(stats, is.null)])
+get_from_cache <- function(packages, source) {
+    keys <- paste0(source, ":", packages)
+    vals <- yulab.utils::get_cache_element("dlstats", keys)
+    if (length(keys) == 1L) vals <- list(vals)
+    res <- do.call('rbind', Filter(Negate(is.null), unname(vals)))
     rownames(res) <- NULL
     return(res)
 }
 
 
-dlstats_cache <- function(stats) {
+dlstats_cache <- function(stats, source) {
     new_query <- split(stats, stats$package)
-    .dlstats <- get(".dlstats", envir=.GlobalEnv)
-    for (i in seq_along(new_query)) {
-        assign(names(new_query)[i], new_query[[i]], envir=.dlstats)
-    }
+    names(new_query) <- paste0(source, ":", names(new_query))
+    yulab.utils::update_cache_item("dlstats", new_query)
 }
 
 
