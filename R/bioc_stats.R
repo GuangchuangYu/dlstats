@@ -68,7 +68,7 @@ bioc_stats <- function(packages, use_cache=TRUE, type = "Software", progress=TRU
         cat("\n")
     }
     if (is.null(stats))
-        return(NULL)
+        return(if (use_cache) stats_cache)
 
     res <- setup_stats(stats, packages)
     dlstats_cache(res)

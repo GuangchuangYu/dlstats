@@ -31,7 +31,7 @@ cran_stats <- function(packages, use_cache=TRUE, progress=TRUE) {
     year <- get_start_year(pkgs)
     if (is.null(year)) {
         warning(paste("--> OMITTED:", pkgs, "download stats not found or currently not available..."))
-        return(NULL)
+        return(if (use_cache) stats_cache)
     }
 
     start <- as.Date(paste0(year, "-01-01"))
@@ -88,7 +88,7 @@ cran_stats <- function(packages, use_cache=TRUE, progress=TRUE) {
 
     if (is.null(stats)) {
         warning(paste("--> OMITTED:", pkgs, "download stats not found or currently not available..."))
-        return(NULL)
+        return(if (use_cache) stats_cache)
     }
 
     ## stats$downloads %<>% as.numeric
