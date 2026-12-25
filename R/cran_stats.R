@@ -120,6 +120,11 @@ setup_stats <- function(stats, packages) {
 ##' @export
 ##' @author Guangchuang Yu
 set_cran_start_year <- function(year) {
+    ## cached CRAN stats were queried with the previous start year
+    .dlstats <- get(".dlstats", envir=.GlobalEnv)
+    for (pkg in ls(.dlstats, all.names=TRUE)) {
+        if ("downloads" %in% names(.dlstats[[pkg]])) rm(list=pkg, envir=.dlstats)
+    }
     ## https://github.com/GuangchuangYu/dlstats/issues/4
     options(dlstats_cran_start_year = year)
     ## invisible(year)
