@@ -91,7 +91,10 @@ cran_stats <- function(packages, use_cache=TRUE, progress=TRUE) {
     stats <- stats[stats$downloads != 0,]
     res <- setup_stats(stats, packages)
     res <- res[order(res$package, res$start),]
-    dlstats_cache(res, source)
+    ## results with a failed request are incomplete: query them again next time
+    if (length(failures$urls) == 0) {
+        dlstats_cache(res, source)
+    }
 
     if (use_cache) return(rbind(res, stats_cache))
     return(res)
