@@ -16,6 +16,7 @@
 #' @importFrom utils setTxtProgressBar txtProgressBar
 #' @export
 cran_stats <- function(packages, use_cache=TRUE, progress=TRUE) {
+    packages <- unique(as.character(packages))
     if (length(packages) == 0) {
         return(empty_stats_df("downloads"))
     }
