@@ -18,6 +18,7 @@
 ##' }
 ##' @author Guangchuang Yu
 bioc_stats <- function(packages, use_cache=TRUE, type = "Software", progress=TRUE) {
+    packages <- unique(as.character(packages))
     type <- match.arg(type, c("Software", "AnnotationData", "ExperimentData", "Workflow"))
     if (length(packages) == 0) {
         return(empty_stats_df(c("Nb_of_distinct_IPs", "Nb_of_downloads")))
