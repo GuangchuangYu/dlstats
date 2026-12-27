@@ -11,6 +11,9 @@ get_from_cache <- function(packages, source) {
 dlstats_cache <- function(stats, source) {
     new_query <- split(stats, stats$package)
     names(new_query) <- paste0(source, ":", names(new_query))
+    ## update_cache_item() merges data frames column by column: remove the old ones first
+    yulab.utils::update_cache_item("dlstats",
+        stats::setNames(vector("list", length(new_query)), names(new_query)))
     yulab.utils::update_cache_item("dlstats", new_query)
 }
 
